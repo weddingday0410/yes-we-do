@@ -591,3 +591,13 @@ if(!name||!msg){note.textContent='이름과 메시지를 적어 주세요';retur
 btn.disabled=true;note.textContent='보내는 중…';
 try{await post({type:'guest',name,msg});q('glist').prepend(card({name,msg}));q('gmsg').value='';note.textContent='남겼어요. 감사합니다!'}catch{note.textContent='전송에 실패했어요. 다시 눌러 주세요'}btn.disabled=false}})();
 </script>
+<style>
+#ksend{display:block;margin:26px auto 0;border:0;border-radius:99px;background:#fee500;color:#191600;font-size:15px;padding:14px 26px}
+</style>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(()=>{const last=[...document.querySelectorAll('main section')].pop(),b=document.createElement('button');b.id='ksend';b.type='button';b.textContent='카카오톡으로 청첩장 보내기';last.append(b);
+const url='https://weddingday0410.github.io/yes-we-do/',link={mobileWebUrl:url,webUrl:url};
+b.onclick=()=>{try{if(!Kakao.isInitialized())Kakao.init('dfb8b7d80815234c67c96a5be8e739b1');
+Kakao.Share.sendDefault({objectType:'feed',content:{title:'준혁 그리고 연채, 결혼합니다',description:'2027년 4월 10일 토요일 오전 11시 50분\n더베뉴지 서울 아트홀 1층',imageUrl:url+'p0.jpg',imageWidth:900,imageHeight:1200,link},buttons:[{title:'청첩장 보기',link}]})}catch{b.textContent='잠시 뒤 다시 눌러 주세요'}}})();
+</script>
