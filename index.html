@@ -339,7 +339,7 @@ figs.forEach(f=>f.onclick=()=>{$('big').src=f.firstChild.src;$('zoom').classList
 /* original song, loops */
 const au=new Audio('song.mp3');au.loop=true;au.preload='auto';
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function progress(){const d=au.duration||37.5,t=au.currentTime%d;$('bar').style.width=t/d*100+'%';$('el').textContent=mmss(t);$('re').textContent='-'+mmss(d-t)}
+function progress(){const d=au.duration||39.2,t=au.currentTime%d;$('bar').style.width=t/d*100+'%';$('el').textContent=mmss(t);$('re').textContent='-'+mmss(d-t)}
 function ui(on){$('cover').classList.toggle('playing',on);$('play').setAttribute('aria-label',on?'일시정지':'재생')}
 function stop(){au.pause()}
 function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const p=au.play();if(p)p.catch(()=>ui(false))}
