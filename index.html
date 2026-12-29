@@ -169,8 +169,8 @@ a,button{font:inherit;color:inherit;cursor:pointer}
 <section id="gift"><div class="big">마음 전하실 곳</div><div class="sub">따뜻한 마음에 감사드려요</div><div class="group"><details><summary>🤵 신랑 측</summary><p><span>신랑 오준혁</span><em>계좌 준비 중</em></p><p><span>아버지 오창현</span><em>계좌 준비 중</em></p><p><span>어머니 조소영</span><em>계좌 준비 중</em></p></details><details><summary>👰 신부 측</summary><p><span>신부 김연채</span><em>계좌 준비 중</em></p><p><span>아버지 김희진</span><em>계좌 준비 중</em></p><p><span>어머니 이명자</span><em>계좌 준비 중</em></p></details></div></section>
 
 <section id="guest"><div class="big">축하 메시지</div><div class="sub">한마디 남겨 주세요</div>
-<div class="gbox"><input id="gname" maxlength="20" placeholder="이름" autocomplete="off"><textarea id="gmsg" maxlength="200" rows="4" placeholder="결혼 축하해! ♡"></textarea>
-<button type="button" id="gsend">편지 보내기 ♡</button><p id="gnote">남긴 메시지는 모두에게 보여요</p></div><div id="glist"></div></section>
+<div class="gbox"><input id="gname" maxlength="20" placeholder="이름" autocomplete="off"><textarea id="gmsg" maxlength="200" rows="4" placeholder="축하 메시지를 적어 주세요"></textarea>
+<button type="button" id="gsend">메시지 남기기</button><p id="gnote">남긴 메시지는 모두에게 보여요</p></div><div id="glist"></div></section>
 
 <section style="background:var(--wine);color:var(--ivory)"><p style="font:italic 400 28px 'Cormorant Garamond',serif">Thank you</p><p>준혁 그리고 연채 드림</p></section>
 </main>
@@ -540,20 +540,15 @@ if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es
 #date{padding-top:36px}
 </style>
 <style>
-#guest .gbox,#guest .memo{position:relative;margin-top:30px;padding:54px 22px 20px;border:8px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#e58ba3 0 11px,#fff 11px 18px,#fdeef2 18px 29px,#fff 29px 36px) border-box;box-shadow:0 12px 28px rgba(0,0,0,.12)}
-#guest .gbox::before,#guest .memo::before{content:"Dear. Junhyuk & Yeonchae";position:absolute;left:20px;top:16px;font:400 21px/1 "CB",cursive;color:#e58ba3;white-space:nowrap}
-#guest .gbox::after,#guest .memo::after{content:"♥";position:absolute;right:10px;top:-18px;width:46px;height:54px;display:flex;align-items:center;justify-content:center;background:#fdeef2;color:#e58ba3;font-size:24px;border:3px dotted #fff;outline:1px solid #e58ba3;transform:rotate(8deg);box-shadow:0 3px 8px rgba(0,0,0,.12)}
-#guest .gbox input,#guest .memo input{border:0;border-bottom:1.5px dashed #e58ba3;border-radius:0;background:transparent;padding:8px 2px;text-align:left}
-#guest .gbox textarea,#guest .memo textarea{border:0;border-radius:0;padding:0 2px;line-height:34px;height:136px;background:repeating-linear-gradient(transparent 0 33px,#fdeef2 33px 34px);background-attachment:local}
-#guest .gbox button,#guest .memo button{margin-top:10px;border-radius:99px;background:#e58ba3;color:#fff;box-shadow:0 4px 0 #fdeef2}
-#guest .gbox button:active,#guest .memo button:active{transform:translateY(3px);box-shadow:none}
-#guest #glist{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:22px;padding:12px 4px 6px;align-items:start}
+#guest .gbox,#guest .memo{margin-top:24px;padding:16px;border:0;border-radius:22px;background:#fdeef2;box-shadow:none}
+#guest .gbox input,#guest .memo input,#guest .gbox textarea,#guest .memo textarea{border:0;border-radius:14px;background:#fff;padding:12px 14px;margin-bottom:8px;line-height:1.6;text-align:left}
+#guest .gbox textarea,#guest .memo textarea{height:104px}
+#guest .gbox button,#guest .memo button{margin-top:2px;border-radius:14px;background:#e58ba3;color:#fff;box-shadow:none}
+#guest #glist{display:flex;flex-direction:column;gap:14px;margin-top:24px;align-items:flex-start}
 #guest #glist:empty{display:none}
-#guest #glist div{position:relative;margin:0;border-radius:4px;padding:20px 12px 12px;background:#fdeef2;box-shadow:0 6px 14px rgba(0,0,0,.1);transform:rotate(-2deg);text-align:left}
-#guest #glist div:nth-child(even){transform:rotate(2deg);background:#fff;border:1px solid #fdeef2}
-#guest #glist div::before{content:"";position:absolute;top:-9px;left:50%;width:52px;height:18px;margin-left:-26px;background:rgba(229,139,163,.4);transform:rotate(-3deg)}
-#guest #glist b{margin-top:8px;text-align:right}
-#guest #glist b::before{content:"♡ "}
+#guest #glist div{display:flex;flex-direction:column;max-width:82%;margin:0;padding:11px 15px;border-radius:20px 20px 20px 6px;background:#f2f2f7;text-align:left;font-size:15px}
+#guest #glist div:nth-child(even){align-self:flex-end;border-radius:20px 20px 6px 20px;background:#fdeef2}
+#guest #glist b{order:-1;font-size:12px;color:#8a8486;margin-bottom:2px}
 </style>
 <style>
 #album .ctl{display:none}
