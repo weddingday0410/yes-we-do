@@ -327,7 +327,7 @@ $('slides').addEventListener('scroll',()=>{cur=Math.max(0,Math.min(8,Math.round(
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 $('slides').onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}};
 let c=['일','월','화','수','목','금','토'].map(d=>`<i class="h">${d}</i>`).join('')+'<i></i>'.repeat(new Date(2027,3,1).getDay());
-for(let d=1;d<=30;d++)c+=d===4?'<i class="j"><b>4</b><small>제주</small></i>':d===10?'<i class="d"><b>10</b><small>결혼식</small></i>':`<i>${d}</i>`;$('cal').innerHTML=c;
+for(let d=1;d<=30;d++)c+=d===4?'<i class="j"><b>4</b><small>피로연</small></i>':d===10?'<i class="d"><b>10</b><small>결혼식</small></i>':`<i>${d}</i>`;$('cal').innerHTML=c;
 const k=new Date(Date.now()+9*36e5),n=Math.round((Date.UTC(2027,3,10)-Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()))/864e5);
 $('dday').textContent=n>0?`준혁 ♥ 연채의 결혼식이 ${n}일 남았습니다.`:n===0?'오늘 결혼합니다.':'함께해 주셔서 감사합니다.';
 $('copy').onclick=async e=>{try{await navigator.clipboard.writeText('서울특별시 강서구 강서로 388');e.target.textContent='복사했어요'}catch{e.target.textContent='주소를 길게 눌러 주세요'}};
