@@ -67,7 +67,7 @@ a,button{font:inherit;color:inherit;cursor:pointer}
 #list a{display:flex;gap:14px;padding:12px 4px;border-bottom:1px solid var(--soft);text-decoration:none;line-height:1.4}
 #list a span{color:var(--wine);width:22px}#list a small{margin-left:auto;opacity:.5}
 </style>
-<nav><section id="list"><div class="big">보관함</div><div class="sub">Wedding Playlist · 6곡</div><a href="#inv"><img src="p0.jpg" alt=""><div>초대합니다<small>Invitation</small></div><span>•••</span></a><a href="#date"><img src="p3.jpg" alt=""><div>그날의 날짜<small>서울 본식 · 오시는 길 · 안내</small></div><span>•••</span></a><a href="#jeju"><img src="p4.jpg" alt=""><div>제주 피로연<small>April 4</small></div><span>•••</span></a><a href="#album"><img src="p1.jpg" alt=""><div>우리의 앨범<small>Gallery</small></div><span>•••</span></a><a href="#gift"><img src="p8.jpg" alt=""><div>마음 전하실 곳<small>Gift</small></div><span>•••</span></a><a href="#guest"><img src="p7.jpg" alt=""><div>축하 메시지<small>Guestbook</small></div><span>•••</span></a></section></nav>
+<nav><section id="list"><div class="big">보관함</div><div class="sub">Wedding Playlist · 5곡</div><a href="#inv"><img src="p0.jpg" alt=""><div>초대합니다<small>Invitation</small></div><span>•••</span></a><a href="#date"><img src="p3.jpg" alt=""><div>그날의 날짜<small>서울 본식 · 오시는 길 · 안내</small></div><span>•••</span></a><a href="#jeju"><img src="p4.jpg" alt=""><div>제주 피로연<small>April 4</small></div><span>•••</span></a><a href="#album"><img src="p1.jpg" alt=""><div>우리의 앨범<small>Gallery</small></div><span>•••</span></a><a href="#gift"><img src="p8.jpg" alt=""><div>마음 전하실 곳<small>Gift</small></div><span>•••</span></a></section></nav>
 <section id="inv"><div class="nav"><img src="p0.jpg" alt=""><b>준혁 ♥ 연채</b></div>
 <div class="stamp">iMessage · 오늘</div>
 <div class="msg">따뜻한 봄날,<br>서로에게 가장 편안한 사람이 된<br>저희 두 사람이 결혼합니다 💍</div>
@@ -183,7 +183,7 @@ a,button{font:inherit;color:inherit;cursor:pointer}
 #float{display:none;position:fixed;right:max(14px,calc(50% - 200px));bottom:18px;z-index:5;background:var(--wine);color:var(--ivory);border:1px solid var(--ivory);box-shadow:0 6px 18px rgba(0,0,0,.3);padding:8px 18px}
 #zoom img{max-width:100%;max-height:82vh}
 </style>
-<nav id="dock" aria-label="바로가기"><a href="#cover"><i>🏠</i>홈</a><a href="#album"><i>🖼️</i>사진</a><button type="button" id="float"><i>🍽️</i>안내</button><a href="#guest"><i>💌</i>축하</a></nav>
+<nav id="dock" aria-label="바로가기"><a href="#cover"><i>🏠</i>홈</a><a href="#album"><i>🖼️</i>사진</a><button type="button" id="float"><i>🍽️</i>안내</button></nav>
 <div class="pop on" id="hello" role="dialog" aria-label="초대 알림"><div class="card">
 <div class="ah"><b>결혼식 초대 💌</b><span>준혁 ♥ 연채</span></div><img src="p0.jpg" alt="장미 꽃다발을 든 신랑 신부">
 <div class="acts"><button type="button" class="full close">나중에</button><button type="button" class="full" id="start">초대 수락 ♪</button></div></div></div>
@@ -572,6 +572,7 @@ const pad=parseFloat(getComputedStyle(t).paddingLeft);t.scrollTo({left:i*33+8+22
 sl.addEventListener('scroll',mark,{passive:true});mark()})();
 </script>
 <style>#cover .clock{font-weight:700!important}</style>
+<style>#guest{display:none!important}</style>
 <style>
 .gbox{margin-top:20px}.gbox input,.gbox textarea{width:100%;box-sizing:border-box;border:1.5px solid #fdeef2;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;margin-bottom:8px;resize:none;background:#fff}
 #gsend{width:100%;border:0;border-radius:16px;background:#e58ba3;color:#fff;font-weight:400;font-size:16px;padding:14px}#gnote{font-size:13px;color:#77706f;text-align:center}
