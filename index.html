@@ -52,7 +52,7 @@ a,button{font:inherit;color:inherit;cursor:pointer}
 <div><div class="date">4월 10일 토요일</div><div class="clock">11:50</div></div>
 <button type="button" class="art" id="art" aria-label="재생 또는 일시정지"><img src="p0.jpg" alt="장미 꽃다발을 든 신랑 신부"></button>
 <div class="player">
-<div class="now"><div><b id="song">Our Wedding Day</b><small>오준혁 &amp; 김연채</small></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<div class="now"><div><b id="song">Now playing, Our story!</b><small>오준혁 그리고 김연채</small></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <div class="prog"><i id="bar"></i></div><div class="times"><span id="el">0:00</span><span id="re">-0:23</span></div>
 <div class="keys">
 <button type="button" id="back" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M12 5v14L2 12zM22 5v14l-10-7z"/></svg></button>
@@ -344,7 +344,7 @@ function progress(){const t=Math.floor((ni%64)*.36);$('bar').style.width=(ni%64)
 function tick(){const m=songs[si][1][ni%16];if(m){[[1,.16],[2,.05]].forEach(([h,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=440*2**((m-69)/12)*h;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+1.4)})}ni++;progress()}
 function stop(){clearInterval(timer);timer=null;$('cover').classList.remove('playing');$('play').setAttribute('aria-label','재생')}
 function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}ac.resume()}catch{return}stop();timer=setInterval(tick,360);$('cover').classList.add('playing');$('play').setAttribute('aria-label','일시정지')}
-function skip(d){si=(si+d+songs.length)%songs.length;ni=0;$('song').textContent=songs[si][0];progress();if(timer)play()}
+function skip(d){si=(si+d+songs.length)%songs.length;ni=0;progress();if(timer)play()}
 $('play').onclick=$('art').onclick=()=>timer?stop():play();$('back').onclick=()=>skip(-1);$('fwd').onclick=()=>skip(1);$('start').addEventListener('click',play);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));document.querySelectorAll('section:not(#cover)').forEach(s=>o.observe(s))}
@@ -519,6 +519,17 @@ if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es
 #cover .player .now .eq{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 </style>
 <style>#cover .player .now>div{text-align:center!important;width:100%}</style>
+<style>
+#cover .player{background:rgba(245,232,232,.82)!important;color:#141010}
+#cover .player .now b{color:#141010;font-size:19px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+#cover .player .now small{color:#8d8385!important;opacity:1;font-size:15px}
+#cover .player .now{padding:0 26px}
+#cover .player .eq{gap:2px}#cover .player .eq i{background:#7d7476;width:2.5px}
+#cover .player .eq i:nth-child(1),#cover .player .eq i:nth-child(6){height:6px}#cover .player .eq i:nth-child(2),#cover .player .eq i:nth-child(5){height:11px}#cover .player .eq i:nth-child(3){height:17px}#cover .player .eq i:nth-child(4){height:13px}
+#cover .player .prog{background:rgba(90,75,78,.2)!important}#cover .player .prog i{background:#9b9092!important}
+#cover .player .times{color:#8d8385!important;opacity:1}
+#cover .player .keys button{color:#141010!important}#cover .player .keys svg{fill:#141010!important}
+</style>
 <style>
 .gbox{margin-top:20px}.gbox input,.gbox textarea{width:100%;box-sizing:border-box;border:1.5px solid #f0d5df;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;margin-bottom:8px;resize:none;background:#fff}
 #gsend{width:100%;border:0;border-radius:16px;background:#e0619a;color:#fff;font-weight:700;font-size:16px;padding:14px}#gnote{font-size:13px;color:#77706f;text-align:center}
