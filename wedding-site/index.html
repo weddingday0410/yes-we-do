@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>준혁 그리고 연채, 결혼합니다</title><meta property="og:title" content="준혁 그리고 연채, 결혼합니다"><meta property="og:description" content="2027년 4월 10일 오전 11시 50분 · 더베뉴지 서울"><meta name="robots" content="noindex">
+
+
+
+
+
+<meta name="format-detection" content="telephone=no">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--wine:#5b1420;--ivory:#f6f0e6;--ink:#3a2a2a;--soft:#e9ddd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wine);color:var(--ink);font:15px/2 'Gowun Batang',serif;word-break:keep-all}
+main{max-width:430px;margin:0 auto;background:var(--ivory);overflow:hidden}
+section{padding:68px 24px;text-align:center}
+.en{font:italic 500 30px/1.2 'Cormorant Garamond',serif;color:var(--wine)}
+h2{font-size:13px;font-weight:400;letter-spacing:.35em;margin-bottom:30px;opacity:.6}
+a,button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-block;border:1px solid var(--wine);border-radius:99px;background:none;padding:6px 18px;font-size:13px;text-decoration:none;color:var(--wine)}
+.in{animation:up 1.1s ease both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+
+<main>
+<style>
+#cover{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:22px 18px 18px;color:#fff;background:#2a0b11;display:flex;flex-direction:column;justify-content:space-between;gap:16px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;line-height:1.35}
+#cover .wall{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.3)}
+#cover>*:not(.wall){position:relative}
+.date{font-size:19px;font-weight:600;opacity:.85}.clock{font-size:min(92px,13svh);font-weight:700;letter-spacing:-.02em;line-height:1}
+.art{display:block;flex:none;margin:0 auto;border:0;background:none;padding:0;width:min(82vw,340px,38vh);height:min(82vw,340px,38vh);width:min(82vw,340px,38svh);height:min(82vw,340px,38svh)}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:scale(.88);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.playing .art img{transform:none}
+.player{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border-radius:28px;padding:18px 20px 12px;text-align:left}
+.now{display:flex;align-items:center;gap:12px}.now div{flex:1;text-align:left}.now b{display:block;font-size:17px}.now small{font-size:14px;opacity:.7}
+.eq{display:flex;gap:3px;align-items:center;height:20px}.eq i{width:3px;height:5px;border-radius:2px;background:#fff}
+.playing .eq i{animation:eq .55s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.1s!important}.eq i:nth-child(4){animation-delay:.42s!important}
+@keyframes eq{to{height:20px}}
+.prog{height:7px;background:rgba(255,255,255,.28);border-radius:8px;margin:16px 0 5px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#fff;transition:width .3s linear}
+.times{display:flex;justify-content:space-between;font-size:12px;opacity:.65}
+.keys{display:flex;justify-content:center;align-items:center;gap:40px}.keys button{border:0;background:none;width:56px;height:56px;display:grid;place-items:center}
+.keys svg{width:34px;height:34px;fill:#fff}.keys #play svg{width:44px;height:44px}
+#play .pa,.playing #play .pl{display:none}.playing #play .pa{display:block}
+.hint{font-size:12px;opacity:.6}
+</style>
+<section id="cover">
+<img class="wall" src="p0.jpg" alt="">
+<div><div class="date">2027년 4월 10일 토요일</div><div class="clock">11:50</div></div>
+<button type="button" class="art" id="art" aria-label="재생 또는 일시정지"><img src="p0.jpg" alt="장미 꽃다발을 든 신랑 신부"></button>
+<div class="player">
+<div class="now"><div><b id="song">Our Wedding Day</b><small>오준혁 &amp; 김연채</small></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<div class="prog"><i id="bar"></i></div><div class="times"><span id="el">0:00</span><span id="re">-0:23</span></div>
+<div class="keys">
+<button type="button" id="back" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M12 5v14L2 12zM22 5v14l-10-7z"/></svg></button>
+<button type="button" id="play" aria-label="재생"><svg class="pl" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+<button type="button" id="fwd" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M2 5l10 7-10 7zM12 5l10 7-10 7z"/></svg></button>
+</div></div>
+<div class="hint">더베뉴지 서울 아트홀 · 위로 넘겨 보세요</div>
+</section>
+
+<style>
+#list{text-align:left;padding-top:44px;padding-bottom:20px}#list h2{margin-bottom:12px;text-align:center}
+#list a{display:flex;gap:14px;padding:12px 4px;border-bottom:1px solid var(--soft);text-decoration:none;line-height:1.4}
+#list a span{color:var(--wine);width:22px}#list a small{margin-left:auto;opacity:.5}
+</style>
+<nav><section id="list"><div class="big">보관함</div><div class="sub">Wedding Playlist · 6곡</div><a href="#inv"><img src="p0.jpg" alt=""><div>초대합니다<small>Invitation</small></div><span>•••</span></a><a href="#date"><img src="p3.jpg" alt=""><div>그날의 날짜<small>서울 본식 · 오시는 길 · 안내</small></div><span>•••</span></a><a href="#jeju"><img src="p4.jpg" alt=""><div>제주 피로연<small>April 4</small></div><span>•••</span></a><a href="#album"><img src="p1.jpg" alt=""><div>우리의 앨범<small>Gallery</small></div><span>•••</span></a><a href="#gift"><img src="p8.jpg" alt=""><div>마음 전하실 곳<small>Gift</small></div><span>•••</span></a><a href="#guest"><img src="p7.jpg" alt=""><div>축하 메시지<small>Guestbook</small></div><span>•••</span></a></section></nav>
+<section id="inv"><div class="nav"><img src="p0.jpg" alt=""><b>준혁 ♥ 연채</b></div>
+<div class="stamp">iMessage · 오늘</div>
+<div class="msg">따뜻한 봄날,<br>서로에게 가장 편안한 사람이 된<br>저희 두 사람이 결혼합니다 💍</div>
+<div class="msg">웃는 날도, 서툰 날도<br>나란히 걸으며 살겠습니다.</div>
+<div class="msg">귀한 걸음으로<br>저희의 시작을 함께해 주세요.</div>
+<div class="msg">오창현 · 조소영의 아들 <b>준혁</b><br>김희진 · 이명자의 딸 <b>연채</b></div>
+<div class="msg me">당연히 가야지! 결혼 축하해 🥹🎉</div>
+<div class="read">읽음</div></section>
+
+<style>
+.strip3{width:176px;margin:0 auto 44px;background:#0c0a0a;padding:16px 9px;display:grid;gap:5px;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(60,20,20,.25)}
+.strip3 img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 30%}
+.strip3 img:nth-child(2){filter:grayscale(1)}
+.hand{font:27px/1.7 'Nanum Pen Script',cursive;text-align:left;padding:0 14px}.hand p{margin-bottom:22px}.hand .sign{text-align:right}
+.polas{display:flex;gap:14px;justify-content:center;margin-top:56px}
+.pola{flex:1;min-width:0;max-width:170px;background:#fbfaf7;padding:9px 9px 6px;box-shadow:0 10px 24px rgba(60,20,20,.2);transform:rotate(-3deg)}
+.pola+.pola{transform:rotate(3deg) translateY(14px)}
+.pola img{display:block;width:100%;aspect-ratio:7/9;object-fit:cover}
+.pola figcaption{font:24px/1.8 'Nanum Pen Script',cursive}
+</style>
+<section id="letter">
+<div class="strip3"><img src="p0.jpg" alt="꽃다발을 든 두 사람"><img src="p2.jpg" alt="계단에 앉은 두 사람"><img src="p1.jpg" alt="팔짱을 낀 두 사람"></div>
+<div class="polas"><figure class="pola"><img src="groom.jpg" alt="신랑 오준혁"><figcaption>Groom</figcaption></figure><figure class="pola"><img src="bride.jpg" alt="신부 김연채"><figcaption>Bride</figcaption></figure></div>
+</section>
+
+<style>
+#date{background:var(--soft);padding-left:18px;padding-right:18px}
+.candles{position:relative;height:178px;margin-bottom:30px;background:linear-gradient(#5f544e,#83776e);border-radius:6px;overflow:hidden}
+.candles span{position:absolute;bottom:0;width:11px;margin-left:-5px;background:linear-gradient(90deg,#d8c9a8,#fff6dc 45%,#cdbd9a);border-radius:3px 3px 0 0}
+.candles span::before{content:"";position:absolute;left:0;top:-24px;width:11px;height:21px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 70%,#fff 15%,#ffd36b 45%,#f08a2c 75%);box-shadow:0 0 24px 10px rgba(255,190,90,.35);transform-origin:50% 100%;animation:flame 1.3s ease-in-out var(--d) infinite alternate}
+@keyframes flame{50%{transform:scale(.9,1.1) rotate(3deg)}100%{transform:scale(1.05,.92) rotate(-3deg)}}
+.candles u,.candles u::before,.candles u::after{position:absolute;text-decoration:none}
+.candles u{top:30px;left:1px;width:9px;height:9px;border-radius:50%;background:#f7efe0}
+.candles u::before,.candles u::after{content:"";top:-4px;width:19px;height:16px;background:#f3e9d6}
+.candles u::before{right:6px;border-radius:70% 20% 20% 70%;transform:rotate(14deg)}.candles u::after{left:6px;border-radius:20% 70% 70% 20%;transform:rotate(-14deg)}
+.month{font:500 30px 'Cormorant Garamond',serif;color:var(--wine)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);margin:18px 0 24px;font-size:13px}
+.cal i{font-style:normal;height:56px;border-top:1px solid rgba(91,20,32,.2);padding-top:8px;display:flex;flex-direction:column;align-items:center;line-height:26px}
+.cal i.h{height:36px;border:0;font:500 14px 'Cormorant Garamond',serif}.cal i:nth-child(7n+1){color:#a0402f}
+.cal .d b{font-weight:400;width:28px;height:28px;border-radius:50%;background:var(--wine);color:var(--ivory);line-height:28px}
+.cal .d small{font-size:9px;line-height:1.3;color:var(--wine);white-space:nowrap}
+#dday{color:var(--wine)}
+</style>
+<section id="date"><img class="wide" src="p3.jpg" alt="창가에 앉아 웃는 신랑 신부">
+<div class="app"><div class="back">‹ 2027년</div><div class="big">4월</div><div class="cal" id="cal"></div>
+<div class="event"><i></i><div><b>오준혁 ♥ 김연채 결혼식</b><small>더베뉴지 서울 아트홀 · 오전 11시 50분</small></div></div>
+<div class="event jj"><i></i><div><b>4월 4일 (일) 제주 피로연</b><small>메종 글래드 제주 제이드홀 · 12:00~17:00</small></div></div><p id="dday"></p></div></section>
+
+
+
+<style>
+#album{padding-left:0;padding-right:0}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:0 10%}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.slides img{display:block;width:100%;height:460px;object-fit:contain;background:#ece3d8;border-radius:4px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:18px}
+</style>
+<section id="main"><div class="kick">SEOUL · 본식</div><div class="mt">4월 10일 토요일<br><b>오전 11시 50분</b></div>
+<div class="talk"><img src="p6.jpg" alt="나란히 선 신랑 신부">
+<div class="bb g"><small>🤵 준혁</small>우리 결혼해요!</div>
+<div class="bb br"><small>👰 연채</small>꼭 와주세요 🤍</div></div>
+<div class="mv">더베뉴지 서울<br><b>아트홀 1F</b></div><div class="ma">서울특별시 강서구 강서로 388</div>
+<ul class="facts"><li><i>🚇</i><div><b>발산역 3번 출구</b>5호선 · 도보 약 3분</div></li><li><i>🚗</i><div><b>주차 2시간 무료</b>건물 주차장 · 안내데스크에서 등록</div></li><li><i>🍽</i><div><b>뷔페 식사</b>식권을 꼭 챙겨 주세요</div></li></ul>
+<div class="tri"><a href="#loc">약도 보기</a><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8D%94%EB%B2%A0%EB%89%B4%EC%A7%80%EC%84%9C%EC%9A%B8">네이버 지도</a><a href="tel:02-2657-2100">전화하기</a></div></section>
+<section id="loc"><div class="big">오시는 길</div><div class="sub">더베뉴지 서울 아트홀</div><div class="sheetcard"><svg class="route" viewBox="0 0 360 250" role="img" aria-label="약도: 발산역 3번 출구에서 도보 약 3분, 양천향교역 6번 출구에서 직진 도보 약 10분"><rect width="360" height="250" fill="#eef0e6"/>
+<path d="M58 52 C150 52 130 130 196 130" fill="none" stroke="#c4a35a" stroke-width="10" stroke-linecap="round"/><path d="M58 202 C130 202 130 130 196 130" fill="none" stroke="#8a4fb5" stroke-width="10" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="19" fill="#c4a35a"/><text x="52" y="58" class="n">9</text><circle cx="52" cy="202" r="19" fill="#8a4fb5"/><text x="52" y="208" class="n">5</text>
+<text x="80" y="30" class="t">양천향교역 6번 출구</text><text x="152" y="72" class="m">직진 도보 약 10분</text>
+<text x="80" y="234" class="t">발산역 3번 출구</text><text x="152" y="192" class="m">도보 약 3분</text>
+<circle cx="220" cy="130" r="27" fill="#d5362f"/><text x="220" y="139" class="n">♥</text><text x="254" y="126" class="t">더베뉴지</text><text x="254" y="146" class="t">서울</text>
+<text x="350" y="242" class="m" text-anchor="end">약도 · 실제 방향·거리와 다름</text></svg><div class="place"><b>더베뉴지 서울 아트홀</b><small>서울특별시 강서구 강서로 388<br>02-2657-2100</small>
+<div class="tri"><button type="button" id="copy">주소 복사</button><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8D%94%EB%B2%A0%EB%89%B4%EC%A7%80%EC%84%9C%EC%9A%B8">네이버 지도</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EB%8D%94%EB%B2%A0%EB%89%B4%EC%A7%80%EC%84%9C%EC%9A%B8">카카오맵</a></div></div></div></section>
+<section id="info"><div class="big">서울 본식 안내</div><div class="group"><details open><summary><i style="background:#0a84ff">🚇</i>지하철</summary><p>5호선 발산역 3번 출구 도보 약 3분<br>9호선 양천향교역 6번 출구 도보 약 10분</p></details><details open><summary><i style="background:#34c759">🚌</i>버스 (발산역)</summary><p>지선 6630 · 6632 · 6642 · 6645 · 6648 · 6657 · 6712<br>간선 601 · 605 · 652 · 654 · 661<br>공항 6003</p></details><details open><summary><i style="background:#8e8e93">🚗</i>주차</summary><p>건물 주차장 2시간 무료입니다. 주차 등록은 안내데스크에 문의해 주세요.</p></details><details open><summary><i style="background:#ff9500">🍽</i>식사</summary><p>예식 후 연회장에 뷔페가 준비됩니다. 식권을 꼭 챙겨 주세요.</p></details></div></section>
+<div class="rsvpbtn"><button type="button" id="ropen">✅ 참석 여부 알려주기</button></div>
+<section id="jeju"><div class="jcard"><div class="jtag">🍊 제주 피로연</div>
+<div class="jd">4월 4일 일요일<br><b>낮 12시 – 오후 5시</b></div>
+<div class="jv">메종 글래드 제주 · 제이드홀</div><p>제주시 노연로 80 · 064-747-5000<br>제주공항에서 차로 약 10분</p><div class="tri"><button type="button" id="copyj">주소 복사</button><a target="_blank" rel="noopener" href="#way">네이버 지도</a><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%A9%94%EC%A2%85%20%EA%B8%80%EB%9E%98%EB%93%9C%20%EC%A0%9C%EC%A3%BC">카카오맵</a></div></div></section>
+<section id="album"><div class="head"><div class="big">사진</div><div class="sub">추억 · 옆으로 넘겨 보세요</div></div>
+<div class="slides" id="slides" tabindex="0"></div>
+<div class="ctl"><button type="button" class="btn" id="prev" aria-label="이전 사진">‹</button><span id="num" aria-live="polite">1 / 9</span><button type="button" class="btn" id="next" aria-label="다음 사진">›</button></div></section>
+
+
+
+<style>.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}</style>
+
+
+<style>#info{background:var(--soft);text-align:left}#info .en,#info h2{text-align:center}#info h3{font-size:15px;color:var(--wine);margin-top:20px}</style>
+
+
+<section id="gift"><div class="big">마음 전하실 곳</div><div class="sub">따뜻한 마음에 감사드려요</div><div class="group"><details><summary>🤵 신랑 측</summary><p><span>신랑 오준혁</span><em>계좌 준비 중</em></p><p><span>아버지 오창현</span><em>계좌 준비 중</em></p><p><span>어머니 조소영</span><em>계좌 준비 중</em></p></details><details><summary>👰 신부 측</summary><p><span>신부 김연채</span><em>계좌 준비 중</em></p><p><span>아버지 김희진</span><em>계좌 준비 중</em></p><p><span>어머니 이명자</span><em>계좌 준비 중</em></p></details></div></section>
+
+<section id="guest"><div class="big">축하 메시지</div><div class="sub">한마디 남겨 주세요</div>
+<div class="gbox"><input id="gname" maxlength="20" placeholder="이름" autocomplete="off"><textarea id="gmsg" maxlength="200" rows="4" placeholder="결혼 축하해! 🎉"></textarea>
+<button type="button" id="gsend">💌 메시지 남기기</button><p id="gnote">남긴 메시지는 모두에게 보여요</p></div><div id="glist"></div></section>
+
+<section style="background:var(--wine);color:var(--ivory)"><p style="font:italic 500 28px 'Cormorant Garamond',serif">Thank you</p><p>준혁 그리고 연채 드림</p></section>
+</main>
+<style>
+.pop{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(30,8,12,.72);padding:24px}
+.pop.on{display:flex}.card{position:relative;width:100%;max-width:340px;max-height:88vh;overflow-y:auto;background:var(--ivory);border-radius:20px;padding:30px 22px 22px;text-align:center;animation:up .5s ease both}
+.card .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;width:36px;height:36px}
+.card img{display:block;width:100%;height:240px;object-fit:cover;border-radius:12px;margin:14px 0}
+.full{display:block;width:100%;margin-top:8px;padding:10px}.fill{background:var(--wine);color:var(--ivory)}
+#float{display:none;position:fixed;right:max(14px,calc(50% - 200px));bottom:18px;z-index:5;background:var(--wine);color:var(--ivory);border:1px solid var(--ivory);box-shadow:0 6px 18px rgba(0,0,0,.3);padding:8px 18px}
+#zoom img{max-width:100%;max-height:82vh}
+</style>
+<nav id="dock" aria-label="바로가기"><a href="#cover"><i>🏠</i>홈</a><a href="#album"><i>🖼️</i>사진</a><button type="button" id="float"><i>🍽️</i>안내</button><a href="#guest"><i>💌</i>축하</a></nav>
+<div class="pop on" id="hello" role="dialog" aria-label="초대 알림"><div class="card">
+<div class="ah"><b>결혼식 초대 💌</b><span>준혁 ♥ 연채</span></div><img src="p0.jpg" alt="장미 꽃다발을 든 신랑 신부">
+<div class="acts"><button type="button" class="full close">나중에</button><button type="button" class="full" id="start">초대 수락 ♪</button></div></div></div>
+<div class="pop" id="guide" role="dialog" aria-label="식사와 주차 안내"><div class="card"><button type="button" class="x" aria-label="닫기">✕</button>
+<div class="en">Notice</div><p><br><b>🍽 식사</b><br>예식 후 연회장에 뷔페가 준비됩니다.<br>식권을 꼭 챙겨 주세요.<br><br><b>🚗 주차</b><br>건물 주차장 2시간 무료입니다.<br>등록은 안내데스크에 문의해 주세요.<br><br><b>🚇 지하철</b><br>5호선 발산역 3번 출구</p><button type="button" class="btn full close">확인</button></div></div>
+<div class="pop" id="zoom" role="dialog" aria-label="사진 크게 보기"><div><img id="big" alt="웨딩 사진"><button type="button" class="btn full fill close">닫기</button></div></div>
+<style>
+:root{--ivory:#f5f2f0;--soft:#f5f2f0}
+.strip3{width:172px;transform:none;box-shadow:none;padding:20px 10px;gap:4px;margin-bottom:56px}
+.strip3 img{height:164px}
+.hand{font-size:25px;line-height:2;padding:0 8px}.hand .sign{text-align:center;font:14px 'Gowun Batang',serif;opacity:.7;margin-top:36px}
+.polas{gap:28px;margin-top:100px}
+.pola,.pola+.pola{transform:none;background:#e6e4e2;padding:13px 13px 0;box-shadow:0 2px 4px rgba(0,0,0,.14)}
+.pola img{aspect-ratio:2/3}
+.pola figcaption{font:clamp(18px,5.4vw,23px)/2.6 'Sacramento',cursive;text-align:center;overflow:hidden;white-space:nowrap;color:#3d2420}
+.candles{border-radius:0;height:200px}
+.month{font-weight:500}.cal i:not(.h){height:64px}
+#float{left:50%;right:auto;transform:translateX(-50%);background:#ebe0de;color:#4a3434;border:0;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:11px 28px;white-space:nowrap;font-size:14px}
+/* notification banner */
+#hello{align-items:flex-start;background:rgba(0,0,0,.28);padding:12px 10px}
+#hello .card{max-width:410px;border-radius:24px;padding:14px;text-align:left;background:rgba(245,242,240,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);animation:drop .7s cubic-bezier(.2,1.25,.4,1) .5s both;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;line-height:1.45}
+@keyframes drop{from{transform:translateY(-140%)}}
+.noti{display:flex;gap:12px;align-items:center}.noti img{width:52px!important;height:52px!important;margin:0!important;border-radius:12px!important;flex:none}
+.noti div{flex:1}.noti small{float:right;opacity:.5}.noti span{display:block;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:12px}.acts .full{margin:0;border:0;border-radius:14px;background:rgba(0,0,0,.07);color:var(--ink)}.acts .fill{background:var(--wine);color:#fff}
+/* bottom sheet */
+#guide{align-items:flex-end;padding:0}
+#guide .card{max-width:430px;border-radius:28px 28px 0 0;padding:38px 24px calc(24px + env(safe-area-inset-bottom));animation:sheet .5s cubic-bezier(.2,.9,.3,1) both}
+#guide .card::before{content:"";position:absolute;top:10px;left:50%;margin-left:-20px;width:40px;height:5px;border-radius:5px;background:#cfc6c3}
+@keyframes sheet{from{transform:translateY(100%)}}
+</style>
+<style>
+body,.hand .sign{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+.big{font-size:32px;font-weight:700;text-align:left;line-height:1.3}.sub{text-align:left;color:#8a8486;font-size:14px;margin-bottom:14px}
+#list{padding:44px 22px 30px}#list a{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #e2dcda;text-align:left}
+#list a img{width:52px;height:52px;object-fit:cover;border-radius:8px}#list a div{flex:1}#list a small{display:block;margin:0;opacity:.5}#list a span{width:auto;color:#999;letter-spacing:1px;font-size:11px}
+#inv{display:flex;flex-direction:column;gap:8px;padding:0 16px 56px;background:#fff;line-height:1.55}
+.nav{display:flex;flex-direction:column;align-items:center;padding:20px 0 10px;margin:0 -16px;background:#f7f5f4;border-bottom:1px solid #e3dedc;font-size:12px}.nav img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.stamp{font-size:11px;color:#8e8e93;margin:6px 0}
+.msg{align-self:flex-start;max-width:82%;background:#e9e9eb;border-radius:20px;padding:10px 15px;text-align:left;color:#111}
+.msg.me{align-self:flex-end;background:#0a84ff;color:#fff;margin-top:10px}.read{align-self:flex-end;font-size:11px;color:#8e8e93}
+#inv>.msg.in,#inv>.msg{transform-origin:left bottom}
+#date{padding:0 0 40px;background:#fff}#date .wide{display:block;width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 62%}
+.app{padding:16px 14px 0}.back{text-align:left;color:#d5362f;font-size:17px}
+#date .cal{margin:8px 0 14px}#date .cal i{height:54px}#date .cal i.h{height:30px;font:600 12px -apple-system,sans-serif}
+#date .cal i:nth-child(7n+1),#date .cal i:nth-child(7n){color:#9a9496}
+#date .cal .d b{background:#d5362f;color:#fff;font-weight:700}#date .cal .d small{color:#d5362f;font-size:10px}
+.event{display:flex;gap:10px;text-align:left;background:#fbeceb;border-radius:10px;padding:10px;line-height:1.5}.event i{width:4px;border-radius:4px;background:#d5362f}.event small{display:block;opacity:.65}
+#dday{margin-top:16px}
+.head{padding:0 24px}
+#loc{padding:44px 16px}.sheetcard{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.pinmap{position:relative;height:150px;background:#e8ecdf;overflow:hidden}.pinmap i{position:absolute;background:#fff;height:16px;width:140%;left:-20%}
+.pinmap i:nth-child(1){top:40px;transform:rotate(-12deg)}.pinmap i:nth-child(2){top:108px;transform:rotate(5deg);background:#fbe29a}.pinmap i:nth-child(3){top:70px;width:200px;left:32%;transform:rotate(78deg)}
+.pinmap span{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:40px}
+.place{padding:16px;text-align:left}.place b{font-size:20px}.place small{display:block;opacity:.6;font-size:13px;margin:2px 0 14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri>*{border:0;border-radius:12px;background:#eef4ff;color:#0a6cff;padding:11px 2px;font-size:13px;font-weight:600;text-align:center;text-decoration:none}
+#info{background:#f2f2f7;padding:44px 16px}.group{background:#fff;border-radius:14px;margin-top:12px;text-align:left}
+.group details{border-bottom:1px solid #e5e5ea}.group details:last-child{border:0}
+.group summary{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;list-style:none}.group summary::-webkit-details-marker{display:none}
+.group summary::after{content:"›";margin-left:auto;color:#b4b4b8;font-size:22px;line-height:1;transition:transform .25s}.group details[open] summary::after{transform:rotate(90deg)}
+.group summary i{font-style:normal;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:17px}
+.group p{padding:0 14px 14px 56px;font-size:13px;line-height:1.8;opacity:.75}
+#float{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);background:rgba(235,224,222,.85)}
+</style>
+<style>
+#jeju{background:#fff;padding:52px 16px}#jeju .ph{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 40%}
+.route{display:block;width:100%;height:auto}.route .t{font-size:14px;font-weight:700;fill:#222}.route .m{font-size:11.5px;fill:#666}.route .n{font-size:21px;font-weight:700;fill:#fff;text-anchor:middle}
+#guest{padding:52px 16px}.memo{background:#fff6c9;border-radius:14px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.memo input,.memo textarea{display:block;width:100%;border:0;background:transparent;font:16px/1.8 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:#2b2420;resize:none;border-bottom:1px solid #e8d98e;padding:6px 2px;margin-bottom:8px}
+.memo button{width:100%;border:0;border-radius:12px;background:#e0a800;color:#fff;font-weight:700;padding:11px;margin-top:6px}.note{font-size:13px;opacity:.6;margin-top:12px}
+</style>
+<style>#date .cal .j b{font-weight:700;width:28px;height:28px;border-radius:50%;background:#1f8a5b;color:#fff;line-height:28px}#date .cal .j small{font-size:10px;color:#1f8a5b}
+.event.jj{margin-top:8px;background:#e8f4ee}.event.jj i{background:#1f8a5b}</style>
+<style>
+:root{--wine:#c2506b;--ivory:#fff6f5;--soft:#fdecee}
+body{background:#f6c9d0}
+.big,.sub,.head .big{text-align:center}.big{font:700 36px/1.3 'Gaegu',cursive;color:#c2506b}
+.app .big{text-align:left}.app .big::before,.app .big::after{content:none}
+.sub{font:20px/1.4 'Gaegu',cursive;color:#b98790}
+#cover{background:#c98593}#cover .wall{filter:blur(30px) brightness(.8) saturate(1.2)}
+.art img{border:5px solid #fff;border-radius:28px}.player{background:rgba(255,205,214,.26)}
+#list,#letter,#album{background:#fff6f5}#list a{border-color:#f6dadd}#list a img{border-radius:16px}
+#inv{background:#fffafa}.nav{background:#fdecee;border-color:#f6dadd}.nav img{border:3px solid #fff;box-shadow:0 0 0 2px #f2a7b6}.msg{background:#fdecee}.msg.me{background:#f07c94}
+.pola,.pola+.pola{background:#fff;border-radius:6px;position:relative;box-shadow:0 8px 20px rgba(194,80,107,.18)}
+.pola::before{content:"🎀";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:28px}
+.pola figcaption{color:#c2506b;font-size:28px}
+.back,#date .cal .d small{color:#e0567a}#date .cal .d b{background:#e0567a}.event{background:#fde8ec}.event i{background:#e0567a}
+.slides img{border-radius:22px;background:#fdecee}
+.group{border-radius:22px}.sheetcard{border-radius:28px}.tri>*{background:#fde8ec;color:#c2506b;border-radius:99px}
+#info{background:#fdecee}.memo{background:#fff;border:2px dashed #f2a7b6;border-radius:24px}.memo input,.memo textarea{border-color:#f6dadd}.memo button{background:#f07c94;border-radius:99px}
+#float{background:rgba(255,255,255,.9);color:#c2506b;border:1.5px solid #f2a7b6}
+.heart{position:fixed;top:-30px;z-index:4;pointer-events:none;color:#f48ca3;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,108vh) rotate(200deg)}}
+#jeju{position:relative;padding:0 16px 0;background:linear-gradient(#9fdcf5,#d9f2f7 45%,#fff3dc);overflow:hidden}
+.sky{position:relative;padding-top:26px}.sky svg{display:block;width:100%}.cl{position:absolute;width:80px;height:24px;border-radius:30px;background:#fff;animation:drift 7s ease-in-out infinite alternate}
+.cl::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:#fff;left:20px;top:-18px}.c1{top:34px;left:-6px}.c2{top:92px;right:6px;animation-delay:-4s}@keyframes drift{to{transform:translateX(22px)}}
+.jt{position:relative;margin:6px 0 20px}.jt h3{font:700 40px/1.2 'Gaegu',cursive;color:#e8721c}.jt p{font:20px 'Gaegu',cursive;color:#3d7f8f}
+.tg{position:absolute;width:44px;height:44px;animation:bob 2s ease-in-out infinite alternate}.t1{left:4px;top:-6px}.t2{right:4px;top:22px;animation-delay:-1s}@keyframes bob{to{transform:translateY(-9px) rotate(8deg)}}
+.ticket{position:relative;background:#fff;border-radius:28px;padding:20px 18px;box-shadow:0 14px 30px rgba(40,130,150,.2)}
+.route2{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.route2 b{display:block;font:700 34px/1.1 'Gaegu',cursive;color:#2b8fa6}.route2 small{font-size:12px;color:#999}.route2 span{font-size:26px}
+.ticket img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 30%;border-radius:20px}
+.ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ticket dl div{background:#fff3e2;border-radius:16px;padding:8px}.ticket dl .w{grid-column:1/-1}.ticket dt{font-size:11px;color:#e8721c}.ticket dd{font-weight:700;font-size:15px}
+.cut{position:relative;border-top:2px dashed #f0c9a0;margin:18px -18px 14px}.cut::before,.cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#e4f4ee}.cut::before{left:-11px}.cut::after{right:-11px}
+.addr{font-size:13px;color:#777;margin-bottom:14px;line-height:1.8}
+.sea{display:block;width:calc(100% + 32px);height:70px;margin:22px -16px 0}
+</style>
+<style>
+#jeju{padding:48px 24px 56px;background:#fff8ec}#jeju .tg{position:static;width:46px;height:46px;animation:none}#jeju .big{color:#e07b2a;font-size:32px;margin-bottom:20px}#jeju .big::before,#jeju .big::after{content:none}
+#jeju .ticket{padding:14px 14px 18px;border-radius:22px;box-shadow:0 6px 18px rgba(180,120,40,.12);max-width:330px;margin:0 auto}
+#jeju .ticket img{height:280px;object-position:50% 12%;border-radius:14px}.when{margin-top:14px;line-height:1.7}#jeju .ticket small{color:#888;line-height:1.7;display:inline-block}
+#jeju .cut{margin:16px -14px}#jeju .cut::before,#jeju .cut::after{background:#fff8ec}#jeju .tri{margin-top:14px}#jeju .tri>*{background:#fff0dc;color:#c96a1c}
+#gift{padding:52px 16px}#gift summary{justify-content:flex-start}#gift p{display:flex;justify-content:space-between;padding:10px 16px;opacity:1;border-top:1px solid #f3e3e5}#gift em{font-style:normal;color:#aaa}
+</style>
+<style>
+:root{--wine:#e0619a;--ivory:#fff;--soft:#fff}body{background:#f4f4f4}main{background:#fff}
+#list,#letter,#album,#info,#date,#guest,#gift,#loc,#inv,#jeju{background:#fff}
+.big{color:#222;font:700 27px/1.4 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}.sub{color:#999;font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+.group{background:#fafafa}.tri>*,#jeju .tri>*{background:#fdeef5;color:#d94f8c}
+#jeju{padding:52px 24px}.talk{position:relative;margin:34px 0 44px}.talk img{display:block;width:100%;height:400px;object-fit:cover;object-position:50% 20%;border-radius:26px}
+.bb{position:absolute;padding:8px 15px 10px;border-radius:18px;color:#fff;text-align:left;font-size:15px;line-height:1.5;box-shadow:0 6px 16px rgba(0,0,0,.15)}.bb small{display:block;font-size:11px;opacity:.7}
+.bb.g{right:-10px;top:-18px;background:#3a3a3c;border-bottom-right-radius:4px}.bb.br{left:-10px;bottom:-18px;background:#ee6aa7;border-bottom-left-radius:4px}
+#jeju p small{color:#888;line-height:1.7;display:inline-block}#jeju .tri{margin-top:16px}
+#hello{align-items:center;padding:30px;background:rgba(0,0,0,.35)}
+#hello .card{max-width:300px;padding:0;overflow:hidden;text-align:center;border-radius:22px;background:#f5f5f5;animation:pop2 .45s cubic-bezier(.2,1.3,.4,1) .3s both}
+@keyframes pop2{from{transform:scale(.7);opacity:0}}
+.ah{padding:18px 10px 14px;line-height:1.5}.ah b{display:block;font-size:19px}.ah span{font-size:14px;color:#666}
+#hello .card>img{display:block;width:100%;height:290px;margin:0;border-radius:0;object-fit:cover}
+#hello .acts{gap:0;margin:0}#hello .acts .full,#hello .acts .fill{margin:0;border-radius:0;background:none;color:#d94f8c;padding:15px;font-size:16px}#hello .acts #start{font-weight:700;border-left:1px solid #ddd}
+#dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,160%);visibility:hidden;z-index:6;display:flex;gap:6px;padding:8px 12px;border-radius:24px;background:rgba(250,250,250,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 22px rgba(0,0,0,.13);transition:.35s}
+#dock.on{transform:translate(-50%,0);visibility:visible}#dock>*{display:flex;flex-direction:column;align-items:center;width:56px;font-size:11px;line-height:1.4;text-decoration:none;color:#666;border:0;background:none;padding:0}
+#dock i{font-style:normal;font-size:20px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#fdeef5}
+#dock #float{position:static;display:flex;transform:none;box-shadow:none;border:0;background:none;padding:0;color:#666}
+section:last-of-type{padding-bottom:110px}
+</style>
+<script>
+const $=i=>document.getElementById(i),order=[0,1,2,3,4,5,6,7,8];
+$('slides').innerHTML=order.map((p,i)=>`<figure><img src="p${p}.jpg" alt="웨딩 사진 ${i+1}"></figure>`).join('');
+const figs=[...$('slides').children];let cur=0;
+const go=i=>{i=(i+9)%9;$('slides').scrollTo({left:figs[i].offsetLeft-figs[0].offsetLeft,behavior:'smooth'})};
+$('slides').addEventListener('scroll',()=>{cur=Math.max(0,Math.min(8,Math.round($('slides').scrollLeft/(figs[1].offsetLeft-figs[0].offsetLeft))));$('num').textContent=`${cur+1} / 9`},{passive:true});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('slides').onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}};
+let c=['일','월','화','수','목','금','토'].map(d=>`<i class="h">${d}</i>`).join('')+'<i></i>'.repeat(new Date(2027,3,1).getDay());
+for(let d=1;d<=30;d++)c+=d===4?'<i class="j"><b>4</b><small>제주</small></i>':d===10?'<i class="d"><b>10</b><small>결혼식</small></i>':`<i>${d}</i>`;$('cal').innerHTML=c;
+const k=new Date(Date.now()+9*36e5),n=Math.round((Date.UTC(2027,3,10)-Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()))/864e5);
+$('dday').textContent=n>0?`준혁 ♥ 연채의 결혼식이 ${n}일 남았습니다.`:n===0?'오늘 결혼합니다.':'함께해 주셔서 감사합니다.';
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText('서울특별시 강서구 강서로 388');e.target.textContent='복사했어요'}catch{e.target.textContent='주소를 길게 눌러 주세요'}};
+document.querySelectorAll('.pop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.x,.close,#start'))m.classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.pop.on').forEach(m=>m.classList.remove('on'))});
+addEventListener('scroll',()=>{$('dock').classList.toggle('on',scrollY>500)},{passive:true});
+$('float').onclick=()=>$('guide').classList.add('on');
+figs.forEach(f=>f.onclick=()=>{$('big').src=f.firstChild.src;$('zoom').classList.add('on')});
+/* original music-box loops, synthesized in the browser */
+const songs=[['Our Wedding Day',[72,76,79,76,81,79,76,0,74,77,81,77,79,76,72,0]],['Spring Walk',[67,71,74,79,78,74,71,0,69,72,76,81,79,74,71,0]],['Slow Dance',[65,0,69,72,76,0,74,0,72,0,69,65,67,0,72,0]]];
+let ac,out,timer,si=0,ni=0;
+const mmss=t=>'0:'+String(t).padStart(2,'0');
+function progress(){const t=Math.floor((ni%64)*.36);$('bar').style.width=(ni%64)/64*100+'%';$('el').textContent=mmss(t);$('re').textContent='-'+mmss(23-t)}
+function tick(){const m=songs[si][1][ni%16];if(m){[[1,.16],[2,.05]].forEach(([h,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=440*2**((m-69)/12)*h;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+1.4)})}ni++;progress()}
+function stop(){clearInterval(timer);timer=null;$('cover').classList.remove('playing');$('play').setAttribute('aria-label','재생')}
+function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}ac.resume()}catch{return}stop();timer=setInterval(tick,360);$('cover').classList.add('playing');$('play').setAttribute('aria-label','일시정지')}
+function skip(d){si=(si+d+songs.length)%songs.length;ni=0;$('song').textContent=songs[si][0];progress();if(timer)play()}
+$('play').onclick=$('art').onclick=()=>timer?stop():play();$('back').onclick=()=>skip(-1);$('fwd').onclick=()=>skip(1);$('start').addEventListener('click',play);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));document.querySelectorAll('section:not(#cover)').forEach(s=>o.observe(s))}
+
+$('copyj').onclick=async e=>{try{await navigator.clipboard.writeText('제주특별자치도 제주시 노연로 80');e.target.textContent='복사했어요'}catch{e.target.textContent='길게 눌러 주세요'}};
+(document.getElementById('gcopy')||{}).onclick=async()=>{const m=$('gmsg').value.trim(),n=$('gname').value.trim();if(!m){$('gnote').textContent='메시지를 먼저 적어 주세요.';return}
+try{await navigator.clipboard.writeText(n?`${m}\n- ${n}`:m);$('gnote').textContent='복사했어요! 신랑·신부에게 카톡으로 보내 주세요 💌'}catch{$('gnote').textContent='복사가 안 되면 글을 길게 눌러 복사해 주세요.'}};
+const hot=window.claude?.hot;hot?.snapshot(()=>({n:$('gname').value,m:$('gmsg').value}));hot?.ready?.(d=>{if(d){$('gname').value=d.n||'';$('gmsg').value=d.m||''}});
+
+for(let i=0;i<0;i++){const h=document.createElement('span');h.className='heart';h.setAttribute('aria-hidden','true');h.textContent='♥';h.style.cssText=`left:${(i*37+10)%95}%;font-size:${10+i%3*5}px;animation-duration:${9+i%4*3}s;animation-delay:-${i*4}s;opacity:.3`;document.body.append(h)}
+</script>
+<style>
+body,body *:not(svg *){font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif!important;letter-spacing:-.01em}
+body{font-size:16px;line-height:1.8;color:#2b2628}
+.big{font-weight:700!important;font-style:normal!important}.sub{color:#77706f!important;font-size:15px!important}
+#jeju p small,.event small{color:#6d6667!important;font-size:14px!important}
+.bb{font-size:16px}.bb small{font-size:12px;opacity:.85}
+.pola figcaption{font-size:18px!important;font-weight:600;line-height:2.6!important}
+.hand p,.msg{font-size:16px!important;line-height:1.85!important}
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1)}
+.rv.pp{translate:0;scale:.6;transition:opacity .4s ease,scale .55s cubic-bezier(.2,1.6,.4,1)}
+.rv.sl{translate:-36px 0}
+.rv.show{opacity:1;translate:0;scale:1}
+.pola.show img{animation:develop 1.6s ease both}
+@keyframes develop{from{filter:brightness(1.8) saturate(0)}}
+.talk img,#jeju .talk img{transition:transform 6s ease}.talk.show img{transform:scale(1.04)}
+.talk{clip-path:none}
+#hello .acts #start{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+}
+</style>
+<script>
+if('IntersectionObserver' in window&&true){
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);const d=n++*140;t.style.transitionDelay=d+'ms';t.classList.add('show');setTimeout(()=>{t.classList.remove('rv','pp','sl','show');t.style.transitionDelay='';if(t.matches('.pola'))t.querySelector('img').style.animation='none'},d+1800)})},{threshold:.15});
+const add=(q,c)=>document.querySelectorAll(q).forEach(el=>{el.classList.add('rv');if(c)el.classList.add(c);io.observe(el)});
+add('section:not(#cover) .big, section:not(#cover) .sub, .pola, .event, #list li, #list a, #gift details, #guest .memo, #loc svg, #thanks');
+add('.bb, #cal, #main .mt, #main .mv','pp');
+add('#main .kick, #main .ma, #main .talk, #main .tri, .facts li, #loc .place, #info details, #jeju .jcard, img.wide, #album .head');
+}
+</script>
+
+
+<style>
+#main{padding:56px 22px;text-align:center;background:#fdf0f5}
+#main .kick{font-size:13px;font-weight:700;letter-spacing:.2em;color:#d94f8c}
+#main .mt{font-size:24px;line-height:1.45;margin-top:10px}#main .mt b{font-size:40px;font-weight:800}
+#main>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;margin:24px 0}
+#main .mv{font-size:28px;font-weight:800;line-height:1.35}#main .mv b{font-size:21px;color:#d94f8c}#main .ma{color:#6d6667;font-size:15px;margin-top:6px}
+.facts{list-style:none;padding:0;margin:24px 0 14px;text-align:left}.facts li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin-top:10px;font-size:14px;line-height:1.5;color:#6d6667}
+.facts i{font-style:normal;font-size:26px}.facts b{display:block;font-size:17px;color:#2b2628}
+#main .tri>*{background:#e0619a!important;color:#fff!important}
+#loc{padding-top:52px}#loc>.big,#loc>.sub{text-align:center}#loc>.sub{margin-bottom:20px}
+#jeju{padding:24px 22px!important}.mini{border:1px solid #eee;border-radius:20px;padding:16px;text-align:center}
+.mh{display:flex;gap:12px;align-items:center;text-align:left}.mh img{width:56px;height:56px;border-radius:14px;object-fit:cover}.mh b{display:block;font-size:17px}.mh small{color:#6d6667;font-size:14px}
+.mini p{margin:14px 0 12px;font-size:15px}
+#inv .hide{display:none!important}#inv .msg,#inv .read{animation:send .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes send{from{opacity:0;transform:translateY(16px) scale(.8)}}
+#typing{width:max-content;padding:13px 16px;border-radius:20px;background:#fdecef;display:flex;gap:5px;margin:8px 0}
+#typing.me{margin-left:auto;background:#ee7b96}#typing i{width:8px;height:8px;border-radius:50%;background:#b9929c;animation:dot .9s infinite}#typing.me i{background:#fff}
+#typing i:nth-child(2){animation-delay:.15s}#typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#inv .msg,#inv .read{animation:none!important}}
+#main .talk{margin:40px 0 46px;text-align:left}#main .talk img{height:400px;object-fit:cover;object-position:50% 20%}
+</style>
+<script>
+(()=>{const sec=document.getElementById('inv');if(!('IntersectionObserver' in window))return;
+const list=[...sec.querySelectorAll('.msg,.read,.shot')],hello=document.getElementById('hello');let run=0,armed=true;
+const hide=()=>{run++;sec.querySelectorAll('#typing').forEach(e=>e.remove());list.forEach(e=>e.classList.add('hide'))};
+const wait=t=>new Promise(r=>setTimeout(r,t));
+async function play(){hide();const me=run;await wait(300);
+for(const m of list){if(me!==run)return;if(m.classList.contains('msg')){const d=document.createElement('div');d.id='typing';if(m.classList.contains('me'))d.className='me';d.innerHTML='<i></i><i></i><i></i>';m.before(d);await wait(1100);if(me!==run)return;d.remove()}else await wait(m.classList.contains('shot')?700:500);m.classList.remove('hide');await wait(600)}}
+hide();let seen=false;
+const go=()=>{if(seen&&armed&&!(hello&&hello.classList.contains('on'))){armed=false;play()}};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()},{rootMargin:'0px 0px -30% 0px'}).observe(sec.querySelector('.stamp'));
+if(hello)new MutationObserver(go).observe(hello,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<style>
+#jeju{padding:0 14px 36px!important}#jeju details p{font-size:14px;color:#6d6667;line-height:1.8}#jeju details p b{color:#2b2628;font-size:15px}#jeju .tri{padding:0 14px 16px;margin-top:4px}#jeju .tri>*{background:#fff3e6!important;color:#c96a12!important}
+.rv{opacity:0;transition:opacity .9s ease}.rv.show{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1)}.rv.pp{transition:opacity .4s ease,scale .55s cubic-bezier(.2,1.6,.4,1)}
+#main .talk img{animation:slowzoom 9s ease-in-out infinite alternate;transition:none!important}#main .talk{overflow:visible}
+@keyframes slowzoom{to{scale:1.035}}
+#cal .d b,#loc svg circle[fill="#d5362f"]{transform-box:fill-box;transform-origin:center;animation:throb 1.6s ease-in-out infinite}
+@keyframes throb{50%{scale:1.15}}
+#dock.on i{animation:hop .6s ease both}#dock a:nth-child(2) i{animation-delay:.08s}#dock button i{animation-delay:.16s}#dock a:last-child i{animation-delay:.24s}
+@keyframes hop{40%{translate:0 -8px}}
+}
+</style>
+
+<style>#dock #float{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;opacity:1!important}</style>
+<style>
+#inv .shot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:22px;margin:18px 0 0;animation:none}
+#inv .shot:not(.hide){animation:fadein 2.4s ease both!important}
+@keyframes fadein{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+#jeju{padding:44px 18px!important}
+.jcard{background:#fff4e6;border:2px solid #ffb45c;border-radius:26px;padding:26px 18px 6px;text-align:center}
+.jtag{display:inline-block;background:#ff9430;color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:6px 20px}
+.jd{font-size:20px;margin-top:16px;line-height:1.5}.jd b{font-size:28px;font-weight:800}
+.jv{font-size:19px;font-weight:700;margin-top:14px}#jeju .jcard p{font-size:14px;color:#6d6667;margin:6px 0 16px;line-height:1.7}
+#jeju .jcard .tri{padding:0 0 16px}#jeju .jcard .tri>*{background:#fff!important;color:#c96a12!important}
+</style>
+<style>
+.strip3{transition:opacity 2.8s ease,filter 2.8s ease}.strip3.wait{opacity:0;filter:blur(10px) brightness(1.6) saturate(0)}
+</style>
+<script>
+(()=>{const strip=document.querySelector('.strip3'),inv=document.getElementById('inv');if(!strip||!('IntersectionObserver' in window))return;
+strip.classList.add('wait');
+let seen=false,away=false,done=false,t=0;
+const chatDone=()=>!inv.querySelector('.msg.hide,.read.hide,#typing');
+function go(){if(done||!seen)return;away=inv.getBoundingClientRect().bottom<0;if(!chatDone()&&!away){clearTimeout(t);t=setTimeout(go,300);return}done=true;setTimeout(()=>strip.classList.remove('wait'),400)}
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()},{threshold:.25}).observe(strip);
+new IntersectionObserver(es=>{away=!es[0].isIntersecting;go()}).observe(inv)})();
+</script>
+<div class="pop" id="rsvp" role="dialog" aria-label="참석 여부"><div class="card"><button type="button" class="x" aria-label="닫기">✕</button>
+<div class="rt">참석하실 수 있나요? 💌</div><p class="rs">4월 10일 서울 본식 식사 준비를 위해 알려 주세요</p>
+<div class="rq">성함</div><input id="rname" maxlength="20" autocomplete="off" placeholder="홍길동">
+<div class="rq">어느 쪽 손님이세요?</div><div class="ch"><label><input type="radio" name="rside" value="신랑 측"><span>신랑 측</span></label><label><input type="radio" name="rside" value="신부 측"><span>신부 측</span></label></div>
+<div class="rq">식사 인원 (본인 포함, 불참은 0)</div><div class="num"><button type="button" id="rm" aria-label="한 명 줄이기">−</button><b id="rn">1</b><button type="button" id="rp" aria-label="한 명 늘리기">＋</button></div>
+<button type="button" class="rgo" id="rgo">보내기</button><p class="rs" id="rnote"></p></div></div>
+<style>
+.rsvpbtn{padding:8px 18px 0;text-align:center}.rsvpbtn button{width:100%;border:0;border-radius:18px;background:#e0619a;color:#fff;font-size:17px;font-weight:700;padding:16px}
+#rsvp{align-items:center;padding:20px}#rsvp .card{position:relative;width:100%;max-width:340px;max-height:88svh;overflow-y:auto;background:#fff;border-radius:24px;padding:26px 20px 14px;text-align:center}
+#rsvp .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;background:none;font-size:18px;color:#999;padding:0;margin:0}
+.rt{font-size:20px;font-weight:800}.rs{font-size:13px;color:#77706f;margin:6px 0}.rq{font-size:14px;font-weight:700;text-align:left;margin:14px 0 6px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch label{position:relative}.ch input{position:absolute;opacity:0}.ch span{display:block;border:1.5px solid #eee;border-radius:14px;padding:9px 4px;font-size:14px}
+.ch input:checked+span{border-color:#e0619a;background:#fdeef5;color:#d94f8c;font-weight:700}.ch input:focus-visible+span{outline:2px solid #e0619a}
+#rname{width:100%;box-sizing:border-box;border:1.5px solid #eee;border-radius:14px;padding:11px 14px;font-size:16px}
+.num{display:flex;align-items:center;justify-content:center;gap:28px}.num button{width:44px;height:44px;border-radius:50%;border:0;background:#fdeef5;color:#d94f8c;font-size:22px;padding:0;margin:0}.num b{font-size:24px;min-width:30px}
+#rsvp .rgo{display:block;box-sizing:border-box;text-decoration:none;width:100%;border:0;border-radius:16px;background:#e0619a;color:#fff;font-weight:700;font-size:16px;padding:14px;margin-top:18px}
+</style>
+<script>
+(()=>{const m=document.getElementById('rsvp'),q=i=>document.getElementById(i);let shown=false;
+const open=()=>{shown=true;m.classList.add('on')},close=()=>m.classList.remove('on');
+q('ropen').onclick=open;m.querySelector('.x').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown&&!document.querySelector('.pop.on')){o.disconnect();open()}},{rootMargin:'0px 0px -35% 0px'});o.observe(document.querySelector('.rsvpbtn'))}})();
+</script>
+<style>
+.gbox{margin-top:20px}.gbox input,.gbox textarea{width:100%;box-sizing:border-box;border:1.5px solid #f0d5df;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;margin-bottom:8px;resize:none;background:#fff}
+#gsend{width:100%;border:0;border-radius:16px;background:#e0619a;color:#fff;font-weight:700;font-size:16px;padding:14px}#gnote{font-size:13px;color:#77706f;text-align:center}
+#glist{margin-top:18px;max-height:420px;overflow-y:auto}#glist div{background:#fdeef5;border-radius:18px;padding:12px 16px;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}#glist b{display:block;font-size:13px;color:#d94f8c}
+</style>
+<script>
+(()=>{const API='https://script.google.com/macros/s/AKfycbxBeb3ESofb5y65HaO4bZjILo2RQ_I-2k-m9NcRFT050zcxJ09qrOQhHPp5NJ3gAhH76g/exec',q=i=>document.getElementById(i);let n=1;
+const post=async d=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});if(!(await r.json()).ok)throw 0};
+const card=m=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.name;d.append(b,document.createTextNode(m.msg));return d};
+fetch(API).then(r=>r.json()).then(a=>q('glist').replaceChildren(...a.map(card))).catch(()=>{});
+q('rm').onclick=()=>{n=Math.max(0,n-1);q('rn').textContent=n};q('rp').onclick=()=>{n=Math.min(10,n+1);q('rn').textContent=n};
+q('rgo').onclick=async()=>{const name=q('rname').value.trim(),side=(document.querySelector('input[name=rside]:checked')||{}).value,note=q('rnote'),btn=q('rgo');
+if(!name||!side){note.textContent='성함을 적고 신랑·신부 측을 골라 주세요';return}
+btn.disabled=true;note.textContent='보내는 중…';
+try{await post({type:'rsvp',name,side,count:n});note.textContent='전달됐어요. 감사합니다!';btn.textContent='보냈어요 ✓'}catch{btn.disabled=false;note.textContent='전송에 실패했어요. 다시 눌러 주세요'}};
+q('gsend').onclick=async()=>{const name=q('gname').value.trim(),msg=q('gmsg').value.trim(),note=q('gnote'),btn=q('gsend');
+if(!name||!msg){note.textContent='이름과 메시지를 적어 주세요';return}
+btn.disabled=true;note.textContent='보내는 중…';
+try{await post({type:'guest',name,msg});q('glist').prepend(card({name,msg}));q('gmsg').value='';note.textContent='남겼어요. 감사합니다!'}catch{note.textContent='전송에 실패했어요. 다시 눌러 주세요'}btn.disabled=false}})();
+</script>
