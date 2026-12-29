@@ -336,16 +336,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.p
 addEventListener('scroll',()=>{$('dock').classList.toggle('on',scrollY>500)},{passive:true});
 $('float').onclick=()=>$('guide').classList.add('on');
 figs.forEach(f=>f.onclick=()=>{$('big').src=f.firstChild.src;$('zoom').classList.add('on')});
-/* original music-box loops, synthesized in the browser */
-const songs=[['Our Wedding Day',[72,76,79,76,81,79,76,0,74,77,81,77,79,76,72,0]],['Spring Walk',[67,71,74,79,78,74,71,0,69,72,76,81,79,74,71,0]],['Slow Dance',[65,0,69,72,76,0,74,0,72,0,69,65,67,0,72,0]]];
-let ac,out,timer,si=0,ni=0;
-const mmss=t=>'0:'+String(t).padStart(2,'0');
-function progress(){const t=Math.floor((ni%64)*.36);$('bar').style.width=(ni%64)/64*100+'%';$('el').textContent=mmss(t);$('re').textContent='-'+mmss(23-t)}
-function tick(){const m=songs[si][1][ni%16];if(m){[[1,.16],[2,.05]].forEach(([h,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=440*2**((m-69)/12)*h;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+1.4)})}ni++;progress()}
-function stop(){clearInterval(timer);timer=null;$('cover').classList.remove('playing');$('play').setAttribute('aria-label','재생')}
-function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}ac.resume()}catch{return}stop();timer=setInterval(tick,360);$('cover').classList.add('playing');$('play').setAttribute('aria-label','일시정지')}
-function skip(d){si=(si+d+songs.length)%songs.length;ni=0;progress();if(timer)play()}
-$('play').onclick=$('art').onclick=()=>timer?stop():play();$('back').onclick=()=>skip(-1);$('fwd').onclick=()=>skip(1);$('start').addEventListener('click',play);
+/* original song, loops */
+const au=new Audio('song.mp3');au.loop=true;au.preload='auto';
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function progress(){const d=au.duration||37.5,t=au.currentTime%d;$('bar').style.width=t/d*100+'%';$('el').textContent=mmss(t);$('re').textContent='-'+mmss(d-t)}
+function ui(on){$('cover').classList.toggle('playing',on);$('play').setAttribute('aria-label',on?'일시정지':'재생')}
+function stop(){au.pause()}
+function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const p=au.play();if(p)p.catch(()=>ui(false))}
+au.onplay=()=>ui(true);au.onpause=()=>ui(false);au.ontimeupdate=au.onloadedmetadata=progress;
+function skip(){au.currentTime=0;progress()}
+$('play').onclick=$('art').onclick=()=>au.paused?play():stop();$('back').onclick=$('fwd').onclick=skip;$('start').addEventListener('click',play);
+progress();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));document.querySelectorAll('section:not(#cover)').forEach(s=>o.observe(s))}
 
